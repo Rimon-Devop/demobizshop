@@ -2,7 +2,7 @@
    art(type, c1, c2, label) -> svg string */
 (function () {
   const sh = (id) => `<ellipse cx="100" cy="182" rx="58" ry="7" fill="#000" opacity=".10"/>`;
-  const txt = (t, y, c, s) => t ? `<text x="100" y="${y}" text-anchor="middle" font-family="Hind Siliguri, sans-serif" font-weight="700" font-size="${s || 15}" fill="${c}">${t}</text>` : "";
+  const txt = (t, y, c, s) => t ? `<text x="100" y="${y}" text-anchor="middle" font-family="Noto Sans Bengali, sans-serif" font-weight="700" font-size="${s || 15}" fill="${c}">${t}</text>` : "";
   const shine = (x, y, w, h) => `<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="${w / 2}" fill="#fff" opacity=".28"/>`;
 
   const T = {

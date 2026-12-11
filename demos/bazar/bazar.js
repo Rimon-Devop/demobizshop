@@ -104,7 +104,7 @@
   <aside class="drawer drawer--left" id="menu" aria-label="মেনু">
     <div class="drawer__head"><b>মেনু</b><button data-close aria-label="বন্ধ">✕</button></div>
     <a href="#" class="signin" data-demo-login><b>হ্যালো!</b> সাইন ইন করুন →</a>
-    <div class="mlist">${D.categories.map((c) => `<details><summary><a href="#/c/${c.id}">${c.icon} ${c.name}</a></summary>${(c.subs || []).map((s) => `<a href="#/c/${c.id}?sub=${encodeURIComponent(s)}">${s}</a>`).join("")}</details>`).join("")}</div>
+    <div class="mlist">${D.categories.map((c) => `<details><summary><a href="#/c/${c.id}">${c.name}</a></summary>${(c.subs || []).map((s) => `<a href="#/c/${c.id}?sub=${encodeURIComponent(s)}">${s}</a>`).join("")}</details>`).join("")}</div>
     <div class="mlinks"><a href="#/shop">সব পণ্য</a><a href="#/track">অর্ডার ট্র্যাক করুন</a><a href="#/page/faq">সাধারণ জিজ্ঞাসা</a><a href="tel:${D.hotline}">📞 ${bn(D.hotline)}</a></div>
   </aside>
   <aside class="drawer drawer--right" id="cartD" aria-label="শপিং কার্ট">

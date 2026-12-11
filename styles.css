@@ -17,8 +17,8 @@
   --wa: #25d366;
   --radius: 18px;
   --shadow: 0 10px 30px -12px rgba(7, 46, 29, .25);
-  --font: "Hind Siliguri", "Plus Jakarta Sans", system-ui, sans-serif;
-  --font-en: "Plus Jakarta Sans", "Hind Siliguri", system-ui, sans-serif;
+  --font: "Noto Sans Bengali", "Plus Jakarta Sans", system-ui, sans-serif;
+  --font-en: "Plus Jakarta Sans", "Noto Sans Bengali", system-ui, sans-serif;
 }
 
 *, *::before, *::after { box-sizing: border-box; }
@@ -119,7 +119,7 @@ html[data-lang="bn"] [lang="en"], html[data-lang="en"] [lang="bn"] { display: no
   padding: 12px; box-shadow: 0 40px 80px -30px rgba(0, 0, 0, .5); transform: rotate(-4deg);
 }
 .phone__notch { position: absolute; top: 12px; left: 50%; transform: translateX(-50%); width: 90px; height: 22px; background: #111; border-radius: 0 0 14px 14px; z-index: 2; }
-.phone__screen { background: #fffaf2; height: 100%; border-radius: 30px; overflow: hidden; padding: 34px 12px 12px; font-family: "Hind Siliguri", sans-serif; }
+.phone__screen { background: #fffaf2; height: 100%; border-radius: 30px; overflow: hidden; padding: 34px 12px 12px; font-family: "Noto Sans Bengali", sans-serif; }
 .mock-top { display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px; }
 .mock-logo { font-size: 1rem; color: #6b3d0c; } .mock-logo b { color: var(--green-700); }
 .mock-cart { font-size: .8rem; position: relative; } .mock-cart i { font-style: normal; background: #e53935; color: #fff; border-radius: 99px; padding: 0 5px; font-size: .65rem; }
@@ -135,7 +135,7 @@ html[data-lang="bn"] [lang="en"], html[data-lang="en"] [lang="bn"] { display: no
 .c1 { background: #fff1cc; } .c2 { background: #fff7e0; } .c3 { background: #ffe1d6; } .c4 { background: #f0e2d0; }
 .float-card {
   position: absolute; display: flex; align-items: center; gap: 10px; background: #fff; padding: 10px 14px;
-  border-radius: 14px; box-shadow: var(--shadow); font-family: "Hind Siliguri", sans-serif; font-size: .85rem; line-height: 1.3;
+  border-radius: 14px; box-shadow: var(--shadow); font-family: "Noto Sans Bengali", sans-serif; font-size: .85rem; line-height: 1.3;
   animation: bob 5s ease-in-out infinite;
 }
 .float-card small { display: block; color: var(--muted); }
@@ -328,3 +328,7 @@ html[data-lang="bn"] .plan__price { font-family: var(--font); font-weight: 700; 
 /* real photo behind the phone mockup (replaces the flat green blob) */
 .hero__photo { position: absolute; width: 440px; height: 440px; object-fit: cover; object-position: 30% center; border-radius: 36px; box-shadow: 0 30px 60px -30px rgba(7, 46, 29, .5); transform: rotate(3deg); }
 @media (max-width: 600px) { .hero__photo { width: 330px; height: 330px; border-radius: 28px; } }
+
+.mock-img { overflow: hidden; } .mock-img img { width: 100%; height: 100%; object-fit: cover; }
+/* Bangla text must never be letter-spaced (it breaks conjuncts) */
+[lang="bn"], html[data-lang="bn"] .eyebrow, html[data-lang="bn"] h1, html[data-lang="bn"] h2, html[data-lang="bn"] h3 { letter-spacing: normal; }

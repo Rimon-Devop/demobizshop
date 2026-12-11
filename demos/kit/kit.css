@@ -1,12 +1,12 @@
 /* Demo theme kit — base + design variants. Tokens are set per demo from DEMO.theme.vars */
-:root { --p: #097f00; --p2: #066300; --a: #111; --bg: #f2f3ee; --card: #fff; --ink: #1c2420; --mu: #6b746f; --line: #e4e7e3; --font: "Hind Siliguri", system-ui, sans-serif; --head: var(--font);
+:root { --p: #097f00; --p2: #066300; --a: #111; --bg: #f2f3ee; --card: #fff; --ink: #1c2420; --mu: #6b746f; --line: #e4e7e3; --font: "Noto Sans Bengali", system-ui, sans-serif; --head: var(--font);
   --r: 12px; --br: 8px; --hd: #fff; --hdi: var(--ink); --cb: var(--p); --cbi: #fff; --ft: #14201a; --fti: #c3ccc7; --hero-ink: #fff; --price: var(--p2); --gold: #c9a227; }
 *, *::before, *::after { box-sizing: border-box; }
 html { -webkit-text-size-adjust: 100%; scroll-behavior: smooth; }
 body { margin: 0; font-family: var(--font); color: var(--ink); background: var(--bg); line-height: 1.55; overflow-x: hidden; }
 body.lock { overflow: hidden; }
 a { color: inherit; text-decoration: none; } img { display: block; max-width: 100%; height: auto; }
-h1, h2, h3, h4, h5 { margin: 0; line-height: 1.25; font-family: var(--head); }
+h1, h2, h3, h4, h5 { margin: 0; line-height: 1.3; font-family: var(--head); }
 button, input, select, textarea { font: inherit; color: inherit; } button { cursor: pointer; }
 [hidden] { display: none !important; }
 :focus-visible { outline: 3px solid var(--a); outline-offset: 2px; }
@@ -46,15 +46,16 @@ button, input, select, textarea { font: inherit; color: inherit; } button { curs
 .logo { display: flex; align-items: center; gap: 10px; flex-shrink: 0; }
 .logo__m { width: 42px; height: 42px; border-radius: var(--br); background: var(--p); color: #fff; display: grid; place-items: center; font-weight: 800; font-size: 1.3rem; font-family: var(--head); }
 .logo__t { font-family: var(--head); font-weight: 800; font-size: 1.45rem; color: var(--logo, var(--p)); line-height: 1.05; letter-spacing: var(--logo-ls, 0); }
-.logo__t small { display: block; font-family: var(--font); font-size: .72rem; font-weight: 500; color: var(--mu); letter-spacing: .04em; }
+.logo__t small { display: block; font-family: var(--font); font-size: .72rem; font-weight: 500; color: var(--mu); }
 .srch { flex: 1; display: flex; max-width: 620px; border: 2px solid var(--p); border-radius: var(--br); overflow: hidden; background: #fff; }
 .srch input { flex: 1; min-width: 0; border: 0; padding: 10px 14px; outline: none; background: #fff; color: #222; }
 .srch button { border: 0; background: var(--p); color: #fff; padding: 0 18px; font-size: 1.2rem; }
 .srch--sm { max-width: 220px; border-width: 1px; border-color: var(--line); } .srch--sm button { background: transparent; color: var(--hdi); }
 .hd__il { display: flex; gap: 6px; margin-left: auto; }
-.il { display: flex; flex-direction: column; align-items: center; padding: 2px 10px; border: 0; background: none; font-size: 1.25rem; line-height: 1.1; position: relative; }
+.il { display: flex; flex-direction: column; align-items: center; gap: 3px; padding: 2px 10px; border: 0; background: none; font-size: 1.3rem; line-height: 1.1; position: relative; color: var(--hdi); }
+.il span { position: relative; display: inline-flex; }
 .il small { font-size: .72rem; color: var(--mu); }
-.ic { position: relative; border: 0; background: none; font-size: 1.35rem; padding: 4px 8px; color: var(--hdi); }
+.ic { position: relative; border: 0; background: none; font-size: 1.35rem; padding: 4px 8px; color: var(--hdi); display: inline-flex; align-items: center; }
 .cnt { position: absolute; top: -4px; right: -4px; min-width: 18px; height: 18px; border-radius: 99px; background: var(--a); color: #fff; font-size: .68rem; font-style: normal; font-weight: 700; display: grid; place-items: center; padding: 0 4px; }
 .pillbtn { border-radius: 99px; background: var(--p); color: #fff; padding: 7px 16px; font-weight: 700; font-size: .9rem; white-space: nowrap; }
 .pillbtn--o { background: transparent; border: 1.5px solid var(--p); color: var(--p); }
@@ -136,6 +137,10 @@ button, input, select, textarea { font: inherit; color: inherit; } button { curs
 .k-card .kc { background: var(--card); border: 1px solid var(--line); border-radius: var(--r); padding: 10px; } .k-card .kc img { border-radius: calc(var(--r) - 4px); margin-bottom: 8px; }
 .k-label .kc { background: var(--card); border: 2px solid var(--p); border-radius: var(--r); overflow: hidden; } .k-label .kc img { border-radius: 50%; width: 76%; margin: 12px auto; } .k-label .kc span { display: block; background: var(--p); color: #fff; padding: 6px; }
 .kg { display: grid; grid-template-columns: repeat(6, 1fr); gap: 12px; }
+/* grids with fewer items than columns: keep the column width and centre the row */
+.grid.grid.few, .kg.kg.few { grid-template-columns: repeat(var(--n), calc((100% - (var(--c) - 1) * 14px) / var(--c))); justify-content: center; }
+/* Bangla must never get letter-spacing or uppercase (it breaks conjuncts) */
+.bn-t { letter-spacing: normal !important; text-transform: none !important; }
 .k-tile .kc { position: relative; overflow: hidden; } .k-tile .kc img { aspect-ratio: 2/3; filter: brightness(.7); transition: transform .4s; } .k-tile .kc:hover img { transform: scale(1.05); }
 .k-tile .kc span { position: absolute; inset: auto 0 14px; color: #fff; font-family: var(--head); font-size: 1.3rem; text-transform: uppercase; letter-spacing: .06em; }
 .k-frame .kg { grid-template-columns: repeat(4, 1fr); gap: 18px; } .k-frame .kc { position: relative; padding: 8px; border: 1px solid var(--a); }
@@ -260,7 +265,7 @@ button, input, select, textarea { font: inherit; color: inherit; } button { curs
 .ft__b { border-top: 1px solid rgba(128, 128, 128, .25); margin-top: 26px; padding: 14px 16px 18px; font-size: .85rem; } .ft__b a { color: inherit; text-decoration: underline; }
 
 /* floating + drawers */
-.fwa { position: fixed; right: 16px; bottom: 20px; z-index: 30; width: 52px; height: 52px; border-radius: 50%; background: #25d366; display: grid; place-items: center; font-size: 1.5rem; box-shadow: 0 8px 20px -8px rgba(0, 0, 0, .5); }
+.fwa { position: fixed; right: 16px; bottom: 20px; z-index: 30; width: 52px; height: 52px; border-radius: 50%; background: #25d366; color: #fff; display: grid; place-items: center; font-size: 1.5rem; box-shadow: 0 8px 20px -8px rgba(0, 0, 0, .5); }
 .mini { position: fixed; right: 0; top: 46%; z-index: 30; border: 0; background: var(--p); color: #fff; border-radius: 10px 0 0 10px; padding: 8px 10px; display: flex; flex-direction: column; align-items: center; } .mini .cnt { position: static; background: #fff; color: var(--p); }
 body[data-r="checkout"] .fwa, body[data-r="checkout"] .mini, body.lock .fwa, body.lock .mini { display: none; }
 .bn { display: none; }
