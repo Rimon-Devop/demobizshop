@@ -6,6 +6,7 @@ window.BZ = {
   whatsapp: "8801700000000",
   freeDeliveryOver: 2000,
   img: (id) => `../assets/img/organic/${id}.jpg`,
+  banner: (id) => `../../assets/banners/${id}.jpg`,
 
   categories: [
     { id: "offer", name: "অফার জোন", icon: "🔥" },
@@ -48,9 +49,9 @@ window.BZ = {
   ],
 
   slides: [
-    { pid: "h1", kicker: "শীতের স্পেশাল", title: "সুন্দরবনের খাঁটি মধু", sub: "১ কেজি কিনলে ৩০০ টাকা ছাড় + ফ্রি ডেলিভারি", bg: "linear-gradient(115deg,#5b2c06,#b45309)" },
-    { pid: "g1", kicker: "নতুন মৌসুম", title: "যশোরের খেজুরের পাটালি গুড়", sub: "গাছির হাতে তৈরি, চিনি বা কেমিক্যাল ছাড়া", bg: "linear-gradient(115deg,#3b1d0a,#8a4b1c)" },
-    { pid: "o1", kicker: "সপ্তাহের অফার", title: "কাঠের ঘানি ভাঙা সরিষার তেল", sub: "৫ লিটারে সারাদেশে ফ্রি ডেলিভারি", bg: "linear-gradient(115deg,#0b4a33,#0b6b4a)" },
+    { pid: "h1", banner: "BZ-SLIDE-01", kicker: "শীতের স্পেশাল", title: "সুন্দরবনের খাঁটি মধু", sub: "১ কেজি কিনলে ৩০০ টাকা ছাড় + ফ্রি ডেলিভারি", bg: "linear-gradient(115deg,#5b2c06,#b45309)" },
+    { pid: "g1", banner: "BZ-SLIDE-02", kicker: "নতুন মৌসুম", title: "যশোরের খেজুরের পাটালি গুড়", sub: "গাছির হাতে তৈরি, চিনি বা কেমিক্যাল ছাড়া", bg: "linear-gradient(115deg,#3b1d0a,#8a4b1c)" },
+    { pid: "o1", banner: "BZ-SLIDE-03", kicker: "সপ্তাহের অফার", title: "কাঠের ঘানি ভাঙা সরিষার তেল", sub: "৫ লিটারে সারাদেশে ফ্রি ডেলিভারি", bg: "linear-gradient(115deg,#0b4a33,#0b6b4a)" },
   ],
 
   rows: [

@@ -134,10 +134,44 @@ DEMOS = [
 ]
 
 
+# Generated banner photos (assets/banners/<ID>.jpg, prompts in docs/banners) per demo.
+BANNERS = {
+    "t1-green-bazar": dict(slides=["T1-SLIDE-01", "T1-SLIDE-02"], banner="T1-BANNER-01"),
+    "t2-herbal": dict(slides=["T2-SLIDE-01"]),
+    "t3-mart-pink": dict(slides=["T3P-SLIDE-01", "T3P-SLIDE-02"], sides=["T3P-SIDE-01", "T3P-SIDE-02"], banner="T3P-BANNER-01"),
+    "t3-mart-orange": dict(slides=["T3O-SLIDE-01", "T3O-SLIDE-02"], sides=["T3O-SIDE-01", "T3O-SIDE-02"], banner="T3O-BANNER-01"),
+    "t3-mart-blue": dict(slides=["T3B-SLIDE-01"], sides=["T3B-SIDE-01", "T3B-SIDE-02"]),
+    "t3b-library": dict(slides=["LIB-SLIDE-01", "LIB-SLIDE-02"], sides=["LIB-SIDE-01", "LIB-SIDE-02"]),
+    "t4-royal-boutique": dict(slides=["T4-SLIDE-01"], banner="T4-BANNER-01"),
+    "t5-organic-editorial": dict(slides=["T5-SLIDE-01"], sides=["T5-SIDE-01", "T5-SIDE-02"]),
+    "t6-menswear": dict(slides=["T6-HERO-01"], banner="T6-BANNER-01"),
+    "t7-atelier-blush": dict(slides=["T7B-HERO-01"], edits=["T7B-EDIT-01", "T7B-EDIT-02", "T7B-EDIT-03"]),
+    "t7-atelier-mocha": dict(slides=["T7M-HERO-01"], edits=["T7M-EDIT-01", "T7M-EDIT-02", "T7M-EDIT-03"]),
+    "t8-black-gold": dict(slides=["T8-HERO-01"], cats={"perfume": "T8-COLL-01", "modest": "T8-COLL-02", "home": "T8-COLL-03", "gift": "T8-COLL-04"}),
+}
+
+
+def apply_banners(slug, conf):
+    b = BANNERS.get(slug)
+    if not b:
+        return
+    for s, bid in zip(conf.get("hero", {}).get("slides", []), b.get("slides", [])):
+        s["banner"] = bid
+    if b.get("sides"):
+        conf.setdefault("hero", {})["sideBanners"] = b["sides"]
+    if b.get("banner"):
+        conf.setdefault("banner", {})["banner"] = b["banner"]
+    if b.get("edits"):
+        conf["editBanners"] = b["edits"]
+    if b.get("cats"):
+        conf["catBanners"] = b["cats"]
+
+
 def page(d):
     fonts = "&".join("family=" + FONTS[f] for f in d["fonts"])
     conf = {k: v for k, v in d.items() if k not in ("slug", "data", "dataset", "fonts", "group")}
     conf.update(id=d["slug"], data=d["dataset"])
+    apply_banners(d["slug"], conf)
     scripts = "".join(f'<script src="../data/{s}.js"></script>' for s in d["data"])
     return f"""<!doctype html>
 <html lang="bn">

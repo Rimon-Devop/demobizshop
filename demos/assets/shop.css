@@ -237,3 +237,19 @@ img.ph { display: block; width: 100%; height: 100%; object-fit: cover; }
 .pv__img:has(img.ph) { padding: 0; overflow: hidden; }
 .ci__img:has(img.ph) { padding: 0; overflow: hidden; }
 @media (max-width: 600px) { .slide__art:has(img.ph) { height: 130px; } .slide__art img.ph { border-width: 2px; border-radius: 12px; } .promo__art:has(img.ph) { height: 180px; } }
+
+/* generated banner photos */
+.slide--photo { background: #111; }
+.slide__bg { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: right center; z-index: 0; }
+.slide--photo::after { content: ""; position: absolute; inset: 0; background: linear-gradient(90deg, rgba(0, 0, 0, .55), rgba(0, 0, 0, .12) 55%, transparent 72%); z-index: 1; }
+.slide--photo .slide__copy { position: relative; z-index: 2; max-width: 560px; }
+.slide--photo h1, .slide--photo p { text-shadow: 0 2px 12px rgba(0, 0, 0, .35); }
+.slide--photo { min-height: 340px; grid-template-columns: 1fr; }
+.promo { overflow: hidden; } .promo__art--photo { height: 100%; min-height: 220px; margin: -28px -40px -28px 0; }
+.promo__art--photo img { width: 100%; height: 100%; object-fit: cover; display: block; }
+@media (max-width: 600px) {
+  .slide--photo { min-height: 260px; align-items: end; grid-template-columns: 1fr; }
+  .slide--photo .slide__bg { object-position: 72% center; }
+  .slide--photo::after { background: linear-gradient(0deg, rgba(0, 0, 0, .75), rgba(0, 0, 0, .15) 70%, transparent); }
+  .promo__art--photo { margin: -24px -20px 0; min-height: 180px; }
+}

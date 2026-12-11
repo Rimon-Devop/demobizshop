@@ -63,10 +63,10 @@
     <section class="hero"><div class="wrap">
       <div class="slider" id="slider">
         ${S.slides.map((s, i) => `
-        <div class="slide ${i ? "" : "on"}" style="--sbg:${s.bg}">
+        <div class="slide ${i ? "" : "on"}${s.banner ? " slide--photo" : ""}" style="--sbg:${s.bg}">
           <div class="slide__copy"><small>${s.kicker}</small><h1>${s.title}</h1><p>${s.sub}</p>
             <button class="btn btn--light" data-buy="${s.pid}">${s.cta}</button></div>
-          <div class="slide__art">${img(byId[s.pid], s.label)}</div>
+          ${s.banner ? `<img class="slide__bg" src="${MAIN}assets/banners/${s.banner}.jpg" alt="" width="1920" height="840"${i ? ' loading="lazy"' : ""}>` : `<div class="slide__art">${img(byId[s.pid], s.label)}</div>`}
         </div>`).join("")}
         <div class="dots">${S.slides.map((_, i) => `<button data-dot="${i}" class="${i ? "" : "on"}" aria-label="স্লাইড ${i + 1}"></button>`).join("")}</div>
       </div>
@@ -86,7 +86,7 @@
 
     ${S.promo ? `<section class="block"><div class="wrap"><div class="promo">
       <div><small>${S.promo.kicker}</small><h2>${S.promo.title}</h2><p>${S.promo.sub}</p><button class="btn btn--light" data-buy="${S.promo.pid}">এখনই অর্ডার করুন</button></div>
-      <div class="promo__art">${img(byId[S.promo.pid])}</div></div></div></section>` : ""}
+      <div class="promo__art${S.promo.banner ? " promo__art--photo" : ""}">${S.promo.banner ? `<img src="${MAIN}assets/banners/${S.promo.banner}.jpg" alt="" loading="lazy" width="900" height="600">` : img(byId[S.promo.pid])}</div></div></div></section>` : ""}
 
     <section class="block block--soft"><div class="wrap">
       <div class="block__head"><h2>কাস্টমার রিভিউ</h2><span class="muted">ডেমো রিভিউ</span></div>

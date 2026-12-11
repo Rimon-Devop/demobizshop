@@ -173,11 +173,11 @@
     return `
     <section class="wrap hero">
       <div class="slider" id="slider">${D.slides.map((s, i) => `
-        <a class="slide ${i ? "" : "on"}" href="#/p/${s.pid}" style="--sbg:${s.bg}"><div class="slide__c"><small>${s.kicker}</small><h1>${s.title}</h1><p>${s.sub}</p><span class="btn btn--w">এখনই কিনুন</span></div>
-          <img src="${D.img(s.pid)}" alt="" width="800" height="800"></a>`).join("")}
+        <a class="slide ${i ? "" : "on"}${s.banner ? " slide--photo" : ""}" href="#/p/${s.pid}" style="--sbg:${s.bg}"><div class="slide__c"><small>${s.kicker}</small><h1>${s.title}</h1><p>${s.sub}</p><span class="btn btn--w">এখনই কিনুন</span></div>
+          <img src="${s.banner ? D.banner(s.banner) : D.img(s.pid)}" alt="" width="1920" height="840"${i ? ' loading="lazy"' : ""}></a>`).join("")}
         <div class="dots">${D.slides.map((_, i) => `<button data-dot="${i}" class="${i ? "" : "on"}" aria-label="স্লাইড ${bn(i + 1)}"></button>`).join("")}</div>
       </div>
-      <a class="side" href="#/c/dates"><img src="${D.img("d1")}" alt="" width="800" height="800"><div><small>রমজান প্রস্তুতি</small><b>প্রিমিয়াম খেজুর</b><span>১০% পর্যন্ত ছাড় →</span></div></a>
+      <a class="side" href="#/c/dates"><img src="${D.banner("BZ-SIDE-01")}" alt="" width="800" height="500"><div><small>রমজান প্রস্তুতি</small><b>প্রিমিয়াম খেজুর</b><span>১০% পর্যন্ত ছাড় →</span></div></a>
     </section>
 
     <section class="wrap usp"><div>🚚<span><b>সারাদেশে ডেলিভারি</b><small>ঢাকায় ২৪-৪৮ ঘণ্টা</small></span></div><div>💵<span><b>ক্যাশ অন ডেলিভারি</b><small>পণ্য হাতে পেয়ে টাকা</small></span></div><div>✅<span><b>১০০% খাঁটি</b><small>ল্যাব টেস্টেড পণ্য</small></span></div><div>↩️<span><b>সহজ রিটার্ন</b><small>৩ দিনের মধ্যে</small></span></div></section>
@@ -193,7 +193,7 @@
     <section class="wrap blk">${head("আমাদের ব্র্যান্ড")}${rail(D.brands.map((b) => `<a class="brand" href="#/shop?brand=${b.id}" style="--c:${b.color}"><span>${b.name}</span></a>`).join(""))}</section>
 
     ${D.rows.map((r, i) => `<section class="wrap blk">${head(r.title, "#/c/" + r.cat)}${rail(D.products.filter((p) => p.cat === r.cat).map(card).join(""))}</section>
-      ${i === 0 ? `<section class="wrap blk"><a class="wide" href="#/c/oil"><div><small>রান্নায় খাঁটি স্বাদ</small><h2>ঘানি ভাঙা তেল ও গাওয়া ঘি</h2><span class="btn btn--w">দেখুন →</span></div><img src="${D.img("o1")}" alt="" loading="lazy" width="800" height="800"><img src="${D.img("e1")}" alt="" loading="lazy" width="800" height="800"></a></section>` : ""}`).join("")}
+      ${i === 0 ? `<section class="wrap blk"><a class="wide" href="#/c/oil"><div><small>রান্নায় খাঁটি স্বাদ</small><h2>ঘানি ভাঙা তেল ও গাওয়া ঘি</h2><span class="btn btn--w">দেখুন →</span></div><img class="wide__photo" src="${D.banner("BZ-WIDE-01")}" alt="" loading="lazy" width="1100" height="600"></a></section>` : ""}`).join("")}
 
     <section class="wrap blk">${head("আপনার জন্য")}<div class="grid grid--5" id="jfy">${D.products.slice(0, 10).map(card).join("")}</div>
       <div class="center"><button class="btn btn--o" id="more">আরও দেখুন ↓</button></div></section>
