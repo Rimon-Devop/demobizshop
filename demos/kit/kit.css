@@ -94,6 +94,12 @@ button, input, select, textarea { font: inherit; color: inherit; } button { curs
 .hsd { display: grid; gap: 14px; } .hsd a { position: relative; border-radius: var(--r); overflow: hidden; }
 .hsd img { width: 100%; height: 100%; object-fit: cover; aspect-ratio: 16/10; }
 .hsd span { position: absolute; inset: auto 0 0 0; padding: 14px; color: #fff; background: linear-gradient(transparent, rgba(0, 0, 0, .75)); } .hsd b { display: block; } .hsd u { text-decoration: none; font-size: .85rem; }
+/* photo slide: generated banner fills the slide, headline sits on the calm left side */
+.hs--photo { background: #111; }
+.hs--photo img { position: absolute; inset: 0; width: 100%; height: 100%; max-width: none; aspect-ratio: auto; border-radius: 0; box-shadow: none; object-fit: cover; object-position: right center; }
+.hs--photo::after { content: ""; position: absolute; inset: 0; background: linear-gradient(90deg, rgba(0, 0, 0, .55), rgba(0, 0, 0, .15) 50%, transparent 70%); }
+.hs--photo .hs__c { position: relative; z-index: 2; max-width: 52%; }
+.hs--photo h1, .hs--photo p { text-shadow: 0 2px 12px rgba(0, 0, 0, .35); }
 /* full-bleed editorial hero: image fills, readable text over a dark gradient */
 .hero--full { padding: 0; } .hero--full .hsl { border-radius: 0; min-height: 0; } .hero--full .hs { min-height: 540px; }
 .hero--full .hs { grid-template-columns: 1fr; padding: 0; }
@@ -297,5 +303,11 @@ body[data-r="checkout"] .fwa, body[data-r="checkout"] .mini, body.lock .fwa, bod
   .toast { bottom: 84px; }
   body[data-r="checkout"] .bn { display: none; } body[data-r="checkout"] { padding-bottom: 0; }
   .trk { grid-template-columns: 1fr; }
+}
+@media (max-width: 900px) {
+  .hs--photo { grid-template-columns: 1fr; min-height: 260px; align-items: end; }
+  .hs--photo .hs__c { max-width: 100%; }
+  .hs--photo img { max-width: none; object-position: 72% center; }
+  .hs--photo::after { background: linear-gradient(0deg, rgba(0, 0, 0, .72), rgba(0, 0, 0, .2) 65%, transparent); }
 }
 @media (prefers-reduced-motion: reduce) { * { transition: none !important; animation: none !important; } }

@@ -324,3 +324,7 @@ html[data-lang="bn"] .plan__price { font-family: var(--font); font-weight: 700; 
 .demo-filter button.on { background: var(--green-700); border-color: var(--green-700); color: #fff; }
 .demo.is-hidden { display: none; }
 @media (max-width: 600px) { .demo-filter { flex-wrap: nowrap; overflow-x: auto; justify-content: flex-start; margin: -10px -16px 20px; padding: 0 16px 4px; scrollbar-width: none; } .demo-filter button { white-space: nowrap; } }
+
+/* real photo behind the phone mockup (replaces the flat green blob) */
+.hero__photo { position: absolute; width: 440px; height: 440px; object-fit: cover; object-position: 30% center; border-radius: 36px; box-shadow: 0 30px 60px -30px rgba(7, 46, 29, .5); transform: rotate(3deg); }
+@media (max-width: 600px) { .hero__photo { width: 330px; height: 330px; border-radius: 28px; } }

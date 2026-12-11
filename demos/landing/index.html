@@ -191,8 +191,8 @@ footer a { color: #ffb347; }
 (function () {
   const bn = (n) => String(n).replace(/\d/g, (d) => "০১২৩৪৫৬৭৮৯"[d]);
   const tk = (n) => "৳" + bn(Number(n).toLocaleString("en-IN"));
-  document.getElementById("heroImg").innerHTML = '<img src="../assets/img/organic/h1.jpg" alt="সুন্দরবনের খাঁটি মধু" width="800" height="800">';
-  document.getElementById("whyImg").innerHTML = '<img src="../assets/img/organic/h3.jpg" alt="চাকের মধু" width="800" height="800" loading="lazy">';
+  document.getElementById("heroImg").innerHTML = '<img src="../../assets/banners/LND-HERO-01.jpg" alt="সুন্দরবনের খাঁটি মধু" width="800" height="800">';
+  document.getElementById("whyImg").innerHTML = '<img src="../../assets/banners/LND-WHY-01.jpg" alt="চাকের মধু" width="800" height="800" loading="lazy">';
   // countdown to midnight
   const pad = (n) => bn(String(n).padStart(2, "0"));
   function tick() { const now = new Date(), end = new Date(now); end.setHours(24, 0, 0, 0); let s = Math.floor((end - now) / 1000);
