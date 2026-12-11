@@ -35,7 +35,7 @@
     </article>`;
 
   const section = (sec) => {
-    const list = sec.cat ? S.products.filter((p) => p.cat === sec.cat) : S.products.filter((p) => p.best);
+    const list = sec.cat ? S.products.filter((p) => p.cat === sec.cat) : S.products.filter((p) => p.best).slice(0, 4);  // 4 keeps full rows on desktop (4) and mobile (2)
     return `<section class="block"><div class="wrap">
       <div class="block__head"><h2>${sec.title}</h2>${sec.cat ? `<a href="#" data-cat="${sec.cat}">সব দেখুন →</a>` : ""}</div>
       <div class="grid">${list.map(card).join("")}</div></div></section>`;

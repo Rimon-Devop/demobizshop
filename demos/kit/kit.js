@@ -79,6 +79,25 @@
   <aside class="dr dr--r" id="cartD"><div class="dr__h"><b>শপিং কার্ট</b><button data-close aria-label="বন্ধ">✕</button></div><div class="dr__b" id="cItems"></div><div class="dr__up" id="cUp"></div><div class="dr__f"><div class="row"><span>সাবটোটাল</span><b id="cSub"></b></div><a class="btn btn--p btn--block" href="#/checkout" id="cGo">চেকআউট করুন</a></div></aside>
   <div class="sheet" id="sheet"><div class="wrap">${search}</div></div>
   <div class="toast" id="toast" role="status"></div>`;
+  polish(document.body);
+
+  // ---------- polish: icons, Bangla letter-spacing, grids with few items ----------
+  function isBn(t) { return /[\u0980-\u09FF]/.test(t); }  // function declaration: usable before this line runs
+  function polish(root) {
+    if (!root) return;
+    if (window.SSI) SSI.iconize(root);
+    // letter-spacing and uppercase break Bangla conjuncts: switch them off wherever Bangla text appears
+    root.querySelectorAll(".hd__menu a, .cb__in a, .kc span, .sh h2, .sh__a, .pc__cat, .pc__buy, .ed b, .ed em, .browse summary, .mqs, .tb, .logo__t, .hs small, .hs h1, .btn").forEach((el) => { if (isBn(el.textContent)) el.classList.add("bn-t"); });
+    fitGrids(root);
+  }
+  function fitGrids(root) {
+    (root || document).querySelectorAll(".grid, .kg").forEach((g) => {
+      g.classList.remove("few"); g.style.removeProperty("--c"); g.style.removeProperty("--n");
+      const cols = getComputedStyle(g).gridTemplateColumns.split(" ").filter(Boolean).length; const n = g.children.length;
+      if (n && n < cols) { g.style.setProperty("--c", cols); g.style.setProperty("--n", n); g.classList.add("few"); }
+    });
+  }
+  let rT; addEventListener("resize", () => { clearTimeout(rT); rT = setTimeout(() => fitGrids(document), 150); });
 
   // ---------- helpers ----------
   let tt; const toast = (m) => { const t = $("#toast"); t.textContent = m; t.classList.add("show"); clearTimeout(tt); tt = setTimeout(() => t.classList.remove("show"), 2200); };
@@ -91,6 +110,7 @@
     const cats = new Set(cart.map((i) => P[i.id].cat)); const up = DS.products.filter((p) => !cart.some((i) => i.id === p.id) && cats.has(p.cat)).slice(0, 4);
     $("#cUp").innerHTML = cart.length && up.length ? `<h5>এর সাথে নিতে পারেন</h5><div class="up">${up.map((p) => `<div><img src="${img(p.id)}" alt="" width="70" height="70"><small>${p.name}</small><b>${tk(p.price)}</b><button data-add="${p.id}">+ যোগ</button></div>`).join("")}</div>` : "";
     $("#cSub").textContent = tk(cartSub()); $("#cGo").classList.toggle("off", !cart.length);
+    if (window.SSI) { SSI.iconize($("#cItems")); SSI.iconize($("#cUp")); }
   }
 
   // ---------- components ----------
@@ -242,7 +262,7 @@
     else v.innerHTML = nf();
     document.body.dataset.r = pt[0] || "home";
     document.title = `${B.name} — ${C.label} | ডেমো`;
-    if (after) after(); cd(); syncCart(); scrollTo(0, 0);
+    if (after) after(); cd(); syncCart(); polish(v); scrollTo(0, 0);
     $$(".rl").forEach((r) => { const t = r.querySelector(".rl__t"); r.classList.toggle("rl--fit", t.scrollWidth <= t.clientWidth + 2); });
   }
   addEventListener("hashchange", route); route();

@@ -3,7 +3,7 @@
   --p: #0b6b4a; --p2: #095a3e; --pl: #e7f4ee; --a: #f59e0b; --al: #fff4dc; --dark: #10261d;
   --ink: #1b2520; --muted: #66736c; --line: #e5eae7; --bg: #f5f7f6; --card: #fff; --red: #e03131;
   --r: 12px; --sh: 0 10px 28px -16px rgba(16, 38, 29, .35);
-  --font: "Hind Siliguri", system-ui, sans-serif;
+  --font: "Noto Sans Bengali", system-ui, sans-serif;
 }
 *, *::before, *::after { box-sizing: border-box; }
 html { -webkit-text-size-adjust: 100%; scroll-behavior: smooth; }
