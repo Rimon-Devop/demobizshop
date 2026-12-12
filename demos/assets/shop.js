@@ -257,7 +257,8 @@
   // slider
   let cur = 0; const slides = document.querySelectorAll(".slide"), dots = document.querySelectorAll(".dots button");
   function go(i) { cur = (i + slides.length) % slides.length; slides.forEach((s, k) => s.classList.toggle("on", k === cur)); dots.forEach((s, k) => s.classList.toggle("on", k === cur)); }
-  setInterval(() => go(cur + 1), 5000);
+  let slideT; const auto = () => { clearInterval(slideT); slideT = setInterval(() => go(cur + 1), 5000); };
+  auto(); if (window.SSI) SSI.swipe($("#slider"), () => { go(cur + 1); auto(); }, () => { go(cur - 1); auto(); });
 
   document.title = `${S.name} — ${S.tagline} | ডেমো`;
   renderCart();

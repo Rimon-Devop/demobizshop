@@ -204,7 +204,8 @@
     let cur = 0; const sl = $$(".slide"), dots = $$(".dots button");
     const go = (i) => { cur = (i + sl.length) % sl.length; sl.forEach((s, k) => s.classList.toggle("on", k === cur)); dots.forEach((s, k) => s.classList.toggle("on", k === cur)); };
     dots.forEach((d) => d.onclick = (e) => { e.preventDefault(); go(+d.dataset.dot); });
-    slideT = setInterval(() => go(cur + 1), 5000);
+    const auto = () => { clearInterval(slideT); slideT = setInterval(() => go(cur + 1), 5000); };
+    auto(); if (window.SSI) SSI.swipe($("#slider"), () => { go(cur + 1); auto(); }, () => { go(cur - 1); auto(); });
     const tick = () => { const n = new Date(), e = new Date(n); e.setHours(24, 0, 0, 0); const s = Math.floor((e - n) / 1000); const el = $("#flashT"); if (!el) return;
       el.innerHTML = [[Math.floor(s / 3600), "ঘণ্টা"], [Math.floor((s % 3600) / 60), "মিনিট"], [s % 60, "সেকেন্ড"]].map(([v, l]) => `<span><b>${bn(String(v).padStart(2, "0"))}</b><small>${l}</small></span>`).join(""); };
     tick(); flashT = setInterval(tick, 1000);
