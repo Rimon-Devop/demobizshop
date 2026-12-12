@@ -133,7 +133,7 @@ button, input, select, textarea { font: inherit; color: inherit; } button { curs
 /* category styles */
 .kc { display: block; text-align: center; font-weight: 600; }
 .kc img { width: 100%; aspect-ratio: 1; object-fit: cover; }
-.k-circle .rl__t { grid-auto-columns: calc((100% - 6 * 14px) / 7); } .k-circle .kc img { border-radius: 50%; border: 3px solid var(--card); box-shadow: 0 0 0 2px var(--p); margin-bottom: 8px; }
+.k-circle .rl--cats .rl__t { grid-auto-columns: calc((100% - 6 * 14px) / 7); } .k-circle .kc img { border-radius: 50%; border: 3px solid var(--card); box-shadow: 0 0 0 2px var(--p); margin-bottom: 8px; }
 .k-card .kc { background: var(--card); border: 1px solid var(--line); border-radius: var(--r); padding: 10px; } .k-card .kc img { border-radius: calc(var(--r) - 4px); margin-bottom: 8px; }
 .k-label .kc { background: var(--card); border: 2px solid var(--p); border-radius: var(--r); overflow: hidden; } .k-label .kc img { border-radius: 50%; width: 76%; margin: 12px auto; } .k-label .kc span { display: block; background: var(--p); color: #fff; padding: 6px; }
 .kg { display: grid; grid-template-columns: repeat(6, 1fr); gap: 12px; }
@@ -294,7 +294,10 @@ body[data-r="checkout"] .fwa, body[data-r="checkout"] .mini, body.lock .fwa, bod
   body .grid.grid.few { grid-template-columns: repeat(var(--n), calc((100% - 10px) / 2)); }
   .pc__btns .btn { min-width: 0; } .pc__buy { overflow: hidden; text-overflow: ellipsis; font-size: .8rem; padding: 8px 4px; letter-spacing: 0; } .pc__btns .btn--i { padding: 8px 9px; }
   .fs { padding: 12px 10px; }
-  .rl__t { grid-auto-columns: calc((100% - 12px) / 2.3); gap: 12px; } .k-circle .rl__t { grid-auto-columns: 26%; } .rl__b { display: none; }
+  /* phones: one full-width order button per card (add-to-cart stays on the product page) */
+  .pc__btns .btn--i { display: none; }
+  body .pc__btns .pc__buy { flex: 1 1 100%; padding: 8px 6px; letter-spacing: .02em; max-width: 100%; }
+  .rl__t { grid-auto-columns: calc((100% - 12px) / 2.3); gap: 12px; } .k-circle .rl--cats .rl__t { grid-auto-columns: 26%; } .rl__b { display: none; }
   .kg, .k-frame .kg { grid-template-columns: repeat(2, 1fr); gap: 10px; }
   .ml { grid-template-columns: 1fr; } .mli { grid-template-columns: 110px 1fr; }
   .wb, .ed { grid-template-columns: 1fr; } .wb img { max-height: 200px; }
@@ -318,5 +321,6 @@ body[data-r="checkout"] .fwa, body[data-r="checkout"] .mini, body.lock .fwa, bod
   .hs--photo img { max-width: none; object-position: 72% center; }
   .hs--photo::after { background: linear-gradient(0deg, rgba(0, 0, 0, .72), rgba(0, 0, 0, .2) 65%, transparent); }
 }
+@media (max-width: 360px) { body .pc__btns .pc__buy { font-size: .72rem; letter-spacing: 0; padding: 8px 4px; } }
 @media (min-width: 601px) and (max-width: 900px) { body .grid.grid { --cols: 3 !important; grid-template-columns: repeat(3, minmax(0, 1fr)); } }
 @media (prefers-reduced-motion: reduce) { * { transition: none !important; animation: none !important; } }
