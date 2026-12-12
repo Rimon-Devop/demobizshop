@@ -250,7 +250,13 @@
     timers.forEach(clearInterval); timers = []; close();
     const [path, qs] = (location.hash.slice(1) || "/").split("?"); const pt = path.split("/").filter(Boolean); const q = new URLSearchParams(qs || "");
     const v = $("#v"); let after;
-    if (!pt.length) { v.innerHTML = home(); cur = 0; if ($$(".hs").length > 1) timers.push(setInterval(() => go(cur + 1), 5000)); }
+    if (!pt.length) {
+      v.innerHTML = home(); cur = 0;
+      if ($$(".hs").length > 1) {
+        const auto = () => { timers.forEach(clearInterval); timers = [setInterval(() => go(cur + 1), 5000)]; };
+        auto(); if (window.SSI) SSI.swipe($(".hsl"), () => { go(cur + 1); auto(); }, () => { go(cur - 1); auto(); });
+      }
+    }
     else if (pt[0] === "c" && CAT[pt[1]]) v.innerHTML = listing(CAT[pt[1]].name, DS.products.filter((p) => p.cat === pt[1]), q);
     else if (pt[0] === "shop") v.innerHTML = listing(L.all, DS.products, q);
     else if (pt[0] === "search") { const s = decodeURIComponent(pt.slice(1).join("/")); v.innerHTML = listing(`“${esc(s)}” এর ফলাফল`, DS.products.filter((p) => p.name.includes(s) || (p.en || "").toLowerCase().includes(s.toLowerCase()) || CAT[p.cat].name.includes(s)), q); }

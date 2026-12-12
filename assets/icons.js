@@ -72,6 +72,19 @@
   style.textContent = ".ssi{display:inline-block;width:1.05em;height:1.05em;vertical-align:-.16em;flex-shrink:0}";
   document.head.appendChild(style);
   window.SSI = { svg, iconize, has: (n) => !!P[n] };
+  // touch swipe for sliders: swipe(el, next, prev). Horizontal swipes only, vertical scrolling stays free.
+  SSI.swipe = function (el, next, prev) {
+    if (!el || el.dataset.swipe) return; el.dataset.swipe = "1"; el.style.touchAction = "pan-y";
+    let x0 = null, y0 = 0, last = 0;
+    el.addEventListener("touchstart", (e) => { const t = e.touches[0]; x0 = t.clientX; y0 = t.clientY; }, { passive: true });
+    el.addEventListener("touchend", (e) => {
+      if (x0 === null) return; const t = e.changedTouches[0]; const dx = t.clientX - x0, dy = t.clientY - y0; x0 = null;
+      if (Math.abs(dx) > 40 && Math.abs(dx) > Math.abs(dy) * 1.2) { (dx < 0 ? next : prev)(); last = Date.now(); }
+    }, { passive: true });
+    // a swipe must not also open the slide's link
+    el.addEventListener("click", (e) => { if (Date.now() - last < 450) { e.preventDefault(); e.stopPropagation(); } }, true);
+  };
+
   // auto mode: swap emoji on load and in anything rendered later (carts, modals, toasts, page changes)
   function start() {
     iconize(document.body);
