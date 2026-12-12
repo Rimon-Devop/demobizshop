@@ -420,7 +420,8 @@ body.lock .floats, body.lock .pill { display: none; }
   .bnav a { display: flex; flex-direction: column; align-items: center; font-size: .72rem; font-weight: 600; color: var(--muted); padding: 6px 0 8px; }
   .bnav a span { font-size: 1.2rem; position: relative; } .bnav a.on { color: var(--p); }
   .bnav .badge { top: -6px; right: -12px; }
-  .floats { bottom: 80px; right: 12px; } .fl { width: 46px; height: 46px; }
+  .floats { bottom: 78px; right: 10px; } .fl { width: 44px; height: 44px; font-size: 1.25rem; }
+  .fl--call { display: none; }  /* one floating button on phones; calling is in the menu */
   .pill { display: none; }
   body[data-route="checkout"] .bnav, body[data-route="p"] .floats { display: none; }
   .cobar { display: flex !important; }
