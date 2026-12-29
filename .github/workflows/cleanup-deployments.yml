@@ -1,0 +1,35 @@
+name: Remove old deployment records
+
+on:
+  push:
+    branches: [main]
+    paths: [".github/workflows/cleanup-deployments.yml"]
+  workflow_dispatch:
+
+permissions:
+  deployments: write
+  contents: read
+
+jobs:
+  cleanup:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Delete inactive deployments of commits no longer on main
+        env:
+          GH_TOKEN: ${{ github.token }}
+          REPO: ${{ github.repository }}
+        run: |
+          set -e
+          git_shas=$(gh api "repos/$REPO/commits?sha=main&per_page=100" --paginate --jq '.[].sha')
+          for row in $(gh api "repos/$REPO/deployments?per_page=100" --paginate --jq '.[] | "\(.id):\(.sha)"'); do
+            id=${row%%:*}; sha=${row#*:}
+            if echo "$git_shas" | grep -qx "$sha"; then
+              echo "keep $id ($sha is on main)"; continue
+            fi
+            state=$(gh api "repos/$REPO/deployments/$id/statuses" --jq '.[0].state // "none"')
+            if [ "$state" != "inactive" ]; then
+              gh api -X POST "repos/$REPO/deployments/$id/statuses" -f state=inactive >/dev/null
+            fi
+            gh api -X DELETE "repos/$REPO/deployments/$id"
+            echo "deleted $id ($sha)"
+          done
